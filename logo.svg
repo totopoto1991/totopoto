@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 72" width="576" height="144">
+  <style>@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500;600&amp;display=swap');.t{font-family:'Geist Mono',ui-monospace,monospace;font-weight:600;font-size:46px;letter-spacing:-2.8px}</style>
+  <text class="t" x="4" y="52"><tspan fill="#3b56f0" font-weight="500">&lt;</tspan><tspan fill="#0e1020">totopot</tspan></text>
+  <g transform="translate(208 24.5) scale(.46)" color="#0e1020"><circle cx="30" cy="33" r="22.5" fill="none" stroke="currentColor" stroke-width="9.5"/><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" stroke="#3b56f0" stroke-width="4" stroke-linecap="round"/><rect x="0" y="27" width="5" height="12" rx="2.5" fill="#3b56f0"/><rect x="55" y="27" width="5" height="12" rx="2.5" fill="#3b56f0"/><path d="M30 10V1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="-2" r="5" fill="#3b56f0"/></g>
+  <text class="t" x="232" y="52"><tspan fill="#3b56f0">/</tspan><tspan fill="#3b56f0" font-weight="500">&gt;</tspan></text>
+</svg>

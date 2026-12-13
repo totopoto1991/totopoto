@@ -1,0 +1,7 @@
+{
+  "name": "totopoto-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "totopoto bemutatkozó oldal (statikus oldal + Vercel serverless e-mail küldés)",
+  "engines": { "node": ">=18" }
+}
