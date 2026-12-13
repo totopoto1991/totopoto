@@ -191,8 +191,14 @@ h1 .w>span{display:inline-block;animation:wup .9s var(--ease) both;animation-del
 .facts div:hover{transform:translateY(-3px);background:var(--bsoft)}
 .facts small{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .facts b{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.35;display:block}
-.facts div:first-child{grid-column:span 2;background:var(--ink);color:#fff}
+.facts div:first-child{background:var(--ink);color:#fff}
 .facts div:first-child small{color:#a6a9bd}
+.facts .tk{grid-column:1/-1}
+.tech{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tech li{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
+.tech li:hover{transform:translateY(-2px);border-color:#c9d0ff}
+.tech svg{width:17px;height:17px;flex:none}
+
 @media(max-width:960px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.facts{grid-template-columns:minmax(0,1fr)}.facts div:first-child{grid-column:auto}}
 
@@ -234,10 +240,6 @@ h1 .w>span{display:inline-block;animation:wup .9s var(--ease) both;animation-del
 .next span svg{width:20px;height:20px;stroke:var(--lime)}
 .next b{display:block;font-weight:600;font-size:17px;margin-top:2px}
 .next p{color:#a6a9bd;font-size:15px}
-.direct{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
-.direct a,.direct div{display:inline-flex;align-items:center;gap:10px;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:background .3s}
-.direct a:hover{background:rgba(255,255,255,.12)}
-.direct svg{width:18px;height:18px;stroke:var(--lime)}
 
 .wiz{position:relative;background:rgba(255,255,255,.98);color:var(--ink);border-radius:32px;padding:clamp(22px,3.2vw,40px);box-shadow:0 50px 100px -40px rgba(0,0,0,.6)}
 .wiz::before{content:"";position:absolute;inset:-1px;border-radius:33px;padding:1.5px;background:conic-gradient(from var(--a),rgba(59,86,240,.9),rgba(201,242,92,.9),rgba(59,86,240,.9));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;pointer-events:none}
@@ -441,9 +443,9 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
   <div class="wrap">
     <div>
       <div class="pill fade"><b>Szabad kapacitás</b><span class="shim">AI-megoldások kis- és középvállalkozásoknak</span></div>
-      <h1 aria-label="Méretre szabott weboldal, chatbot, automatizálás és AI-megoldás a vállalkozásodnak.">
+      <h1 aria-label="Egyénre szabott weboldal, chatbot, automatizálás és AI-megoldás a vállalkozásodnak.">
         <span aria-hidden="true">
-          <span class="w"><span style="--i:0">Méretre</span></span>
+          <span class="w"><span style="--i:0">Egyénre</span></span>
           <span class="w"><span style="--i:1">szabott</span></span><br>
           <span class="w"><span style="--i:2"><span class="rot" id="rot"><span class="on">weboldal</span><span>chatbot</span><span>automatizálás</span><span>AI-megoldás</span></span></span></span><br>
           <span class="w"><span style="--i:3">a</span></span>
@@ -596,11 +598,6 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
         <li><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h8M8 14h5M5 4h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-7l-4 3v-3H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/></svg></span><div><b>Ingyenes, 30 perces konzultáció</b><p>Online vagy személyesen, kötelezettség nélkül.</p></div></li>
         <li><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h4"/></svg></span><div><b>Fix, írásos ajánlat</b><p>Pontos ár és ütemterv, rejtett költségek nélkül.</p></div></li>
       </ol>
-      <div class="direct">
-        <a href="mailto:hello@totopoto.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@totopoto.com</a>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Budapest és online</div>
-      </div>
-      <p class="note" style="margin-top:12px;color:#8d90a6">A látható e-mail cím és helyszín mintaadat.</p>
     </div>
 
     <form class="wiz rv" id="wiz" novalidate>
@@ -714,10 +711,11 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
     ['Háttér','Informatikus, fejlesztési és rendszerüzemeltetési tapasztalattal'],
     ['Fókusz','Kis- és középvállalkozások'],
     ['Munkavégzés','Személyesen és online'],
-    ['Technológiák','Claude, OpenAI, n8n, Next.js'],
     ['Nyelvek','Magyar és angol']
   ];
-  $('facts').innerHTML = facts.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+  const tech = [["Claude", "#D97757", "m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"], ["Copilot", "#0e1020", "M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"], ["React", "#149ECA", "M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"], ["Angular", "#DD0031", "M16.712 17.711H7.288l-1.204 2.916L12 24l5.916-3.373-1.204-2.916ZM14.692 0l7.832 16.855.814-12.856L14.692 0ZM9.308 0 .662 3.999l.814 12.856L9.308 0Zm-.405 13.93h6.198L12 6.396 8.903 13.93Z"], ["JavaScript", "#E5C800", "M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"], ["Java", "#E76F00", "M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"], ["Python", "#3776AB", "M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"]];
+  $('facts').innerHTML = facts.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')
+    + `<div class="tk"><small>Technológiák</small><ul class="tech">${tech.map(([n,c,d])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${c}" d="${d}"/></svg>${n}</li>`).join('')}</ul></div>`;
 
   const steps = [
     ['1. hét','Konzultáció és felmérés','Átbeszéljük a céljaidat, és feltérképezzük, hol hozhatja a legnagyobb megtérülést az új megoldás.'],
@@ -1159,6 +1157,183 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
     net.addEventListener('pointerleave', () => { ptr = null; });
   }
 }
+</script>
+<!-- AI csetbot -->
+<style>
+.cb-fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;width:62px;height:62px;border-radius:20px;border:0;cursor:pointer;background:var(--ink);color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(14,16,32,.55),0 0 0 1px rgba(255,255,255,.06) inset;transition:transform .45s var(--ease),border-radius .45s var(--ease),opacity .3s}
+.cb-fab:hover{transform:translateY(-3px) rotate(-4deg)}
+.cb-fab svg{width:38px;height:38px;overflow:visible}
+.cb-fab .ey{fill:var(--lime)}.cb-fab .eys{stroke:var(--lime)}
+.cb-fab .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.cb-fab::after{content:"";position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:var(--lime);border:3px solid var(--bg);animation:cbping 2.4s infinite}
+.cb-fab.seen::after{display:none}
+@keyframes cbping{0%,100%{box-shadow:0 0 0 0 rgba(201,242,92,.7)}60%{box-shadow:0 0 0 10px rgba(201,242,92,0)}}
+.cb-tip{position:fixed;right:calc(max(18px,env(safe-area-inset-right)) + 74px);bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:40;background:#fff;color:var(--ink);font-size:14px;font-weight:600;padding:10px 14px;border-radius:14px 14px 4px 14px;box-shadow:0 12px 30px -12px rgba(14,16,32,.35);border:1px solid var(--line);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .4s,transform .4s var(--ease);white-space:nowrap}
+.cb-tip.on{opacity:1;transform:none}
+.cb{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:55;width:min(390px,calc(100vw - 36px));height:min(600px,calc(100dvh - 130px));display:flex;flex-direction:column;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px -20px rgba(14,16,32,.45),0 0 0 1px rgba(14,16,32,.06);transform-origin:calc(100% - 30px) calc(100% + 40px);transform:scale(.6) translateY(30px);opacity:0;visibility:hidden;transition:transform .45s var(--ease),opacity .3s,visibility 0s .45s}
+.cb.open{transform:none;opacity:1;visibility:visible;transition:transform .45s var(--ease),opacity .3s}
+.cb-hd{display:flex;align-items:center;gap:12px;padding:16px 16px 14px 18px;background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.cb-hd::before{content:"";position:absolute;inset:-60% -20% auto auto;width:240px;height:240px;border-radius:50%;background:radial-gradient(closest-side,rgba(59,86,240,.55),transparent);pointer-events:none}
+.cb-av{position:relative;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.cb-av svg{width:28px;height:28px;overflow:visible}.cb-av .ey{fill:var(--lime)}.cb-av .eys{stroke:var(--lime)}
+.cb-hd b{display:block;font-size:16px;letter-spacing:-.01em;position:relative}
+.cb-hd small{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#a6a9bd;position:relative}
+.cb-hd small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.cb-x{margin-left:auto;position:relative;width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.cb-x:hover{background:rgba(255,255,255,.16)}
+.cb-x svg{width:18px;height:18px}
+.cb-log{flex:1;overflow-y:auto;padding:18px 16px 8px;display:flex;flex-direction:column;gap:10px;background:var(--bg);overscroll-behavior:contain;scroll-behavior:smooth}
+.cb-m{max-width:86%;padding:11px 14px;border-radius:18px;font-size:15px;line-height:1.5;word-wrap:break-word;animation:cbin .35s var(--ease)}
+@keyframes cbin{from{opacity:0;transform:translateY(8px)}}
+.cb-m.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink)}
+.cb-m.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.cb-m p{margin:0}.cb-m p+p,.cb-m p+ul,.cb-m ul+p{margin-top:8px}
+.cb-m ul{margin:0;padding-left:18px}
+.cb-dots{display:inline-flex;gap:4px;padding:4px 0}
+.cb-dots i{width:7px;height:7px;border-radius:50%;background:#b6bacb;animation:cbd 1.2s infinite}
+.cb-dots i:nth-child(2){animation-delay:.15s}.cb-dots i:nth-child(3){animation-delay:.3s}
+@keyframes cbd{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.cb-sug{display:flex;flex-wrap:wrap;gap:7px;padding:4px 16px 10px;background:var(--bg)}
+.cb-sug button{font:inherit;font-size:13.5px;font-weight:500;padding:8px 12px;border-radius:999px;border:1px solid #d5dafa;background:#fff;color:var(--blue);cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+.cb-sug button:hover{background:var(--bsoft);transform:translateY(-1px)}
+.cb-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink);background:var(--lime);border-radius:999px;padding:8px 14px;text-decoration:none;animation:cbin .35s var(--ease)}
+.cb-f{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff}
+.cb-f textarea{flex:1;resize:none;font:inherit;font-size:16px;line-height:1.4;padding:11px 14px;border-radius:16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-height:120px;outline:none;transition:border-color .25s,box-shadow .25s}
+.cb-f textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(59,86,240,.12)}
+.cb-f button{width:46px;height:46px;flex:none;align-self:flex-end;border-radius:15px;border:0;background:var(--blue);color:#fff;cursor:pointer;display:grid;place-items:center;transition:transform .3s var(--ease),opacity .3s}
+.cb-f button:disabled{opacity:.45;cursor:default}
+.cb-f button:not(:disabled):hover{transform:translateY(-2px)}
+.cb-f button svg{width:20px;height:20px}
+.cb-note{font-size:11.5px;color:#8d90a6;text-align:center;padding:0 12px 10px;background:#fff}
+body.mm-open .cb-fab,body.mm-open .cb-tip{opacity:0;pointer-events:none}
+@media(max-width:520px){
+  .cb{right:0;left:0;bottom:0;width:100%;height:min(88dvh,680px);border-radius:24px 24px 0 0;transform-origin:50% 100%;transform:translateY(100%);opacity:1}
+  .cb.open{transform:none}
+  .cb-f{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  .cb-fab{width:56px;height:56px;border-radius:18px}
+  .cb-fab svg{width:34px;height:34px}
+  .cb-tip{display:none}
+}
+@media(prefers-reduced-motion:reduce){.cb,.cb-fab,.cb-m,.cb-cta{transition:none;animation:none}.cb-fab::after,.cb-fab .eyes{animation:none}}
+</style>
+<button class="cb-fab" id="cbFab" type="button" aria-label="Csevegés a totopoto asszisztenssel" aria-expanded="false" aria-controls="cb">
+  <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="33" r="22.5" fill="none" stroke="currentColor" stroke-width="7"/><g class="eyes"><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" class="eys" stroke-width="4" stroke-linecap="round"/></g><rect x="0" y="27" width="5" height="12" rx="2.5" class="ey"/><rect x="55" y="27" width="5" height="12" rx="2.5" class="ey"/><path d="M30 10V2" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="-1" r="4.5" class="ey"/></svg>
+</button>
+<div class="cb-tip" id="cbTip" aria-hidden="true">Kérdésed van? Írj nyugodtan! 👋</div>
+<section class="cb" id="cb" role="dialog" aria-modal="false" aria-labelledby="cbT">
+  <div class="cb-hd">
+    <div class="cb-av"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="33" r="22.5" fill="none" stroke="#fff" stroke-width="7"/><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" class="eys" stroke-width="4" stroke-linecap="round"/><rect x="0" y="27" width="5" height="12" rx="2.5" class="ey"/><rect x="55" y="27" width="5" height="12" rx="2.5" class="ey"/><path d="M30 10V2" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="-1" r="4.5" class="ey"/></svg></div>
+    <div><b id="cbT">totopoto asszisztens</b><small>AI-asszisztens · online</small></div>
+    <button class="cb-x" id="cbX" type="button" aria-label="Csevegés bezárása"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="cb-log" id="cbLog" aria-live="polite"></div>
+  <div class="cb-sug" id="cbSug"></div>
+  <form class="cb-f" id="cbF">
+    <textarea id="cbIn" rows="1" maxlength="1500" placeholder="Írd ide a kérdésed…" aria-label="Üzenet"></textarea>
+    <button type="submit" id="cbGo" aria-label="Küldés" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+  <div class="cb-note">AI-asszisztens, tévedhet. Pontos ajánlatért használd az Ajánlatkérés űrlapot.</div>
+</section>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const fab = $('cbFab'), box = $('cb'), log = $('cbLog'), form = $('cbF'), inp = $('cbIn'), go = $('cbGo'), sug = $('cbSug'), tip = $('cbTip');
+  const KEY = 'totopoto-chat';
+  const HELLO = 'Szia! A totopoto asszisztense vagyok. Kérdezz bátran a weboldalakról, chatbotokról, automatizálásról vagy arról, hogyan zajlik egy közös projekt.';
+  const SUG = ['Mennyibe kerül egy weboldal?', 'Mit tud egy AI chatbot?', 'Hogyan zajlik a munka?', 'Mit lehet automatizálni?'];
+  let msgs = [];
+  try { msgs = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch {}
+  let busy = false;
+
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const fmt = (t) => {
+    const blocks = esc(t.trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').split(/\n{2,}/);
+    return blocks.map((b) => {
+      const lines = b.split('\n');
+      if (lines.every((l) => /^\s*([-•*]|\d+[.)])\s+/.test(l))) return '<ul>' + lines.map((l) => '<li>' + l.replace(/^\s*([-•*]|\d+[.)])\s+/, '') + '</li>').join('') + '</ul>';
+      return '<p>' + lines.join('<br>') + '</p>';
+    }).join('');
+  };
+  const add = (role, text) => {
+    const d = document.createElement('div');
+    d.className = 'cb-m ' + (role === 'user' ? 'me' : 'bot');
+    d.innerHTML = text == null ? '<span class="cb-dots" aria-label="Gépel"><i></i><i></i><i></i></span>' : fmt(text);
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+    return d;
+  };
+  const cta = () => {
+    if (log.querySelector('.cb-cta:last-child')) return;
+    const a = document.createElement('a');
+    a.className = 'cb-cta'; a.href = '#ajanlat';
+    a.innerHTML = 'Ajánlatkérés <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    a.addEventListener('click', () => close());
+    log.appendChild(a);
+    log.scrollTop = log.scrollHeight;
+  };
+  const render = () => {
+    log.innerHTML = '';
+    add('assistant', HELLO);
+    msgs.forEach((m) => add(m.role, m.content));
+    sug.innerHTML = msgs.length ? '' : SUG.map((s) => `<button type="button">${s}</button>`).join('');
+  };
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(msgs.slice(-20))); } catch {} };
+
+  function open() {
+    box.classList.add('open'); fab.setAttribute('aria-expanded', 'true'); fab.classList.add('seen'); tip.classList.remove('on');
+    try { localStorage.setItem(KEY + '-seen', '1'); } catch {}
+    if (!log.children.length) render();
+    setTimeout(() => { if (matchMedia('(hover:hover)').matches) inp.focus(); }, 350);
+  }
+  function close() { box.classList.remove('open'); fab.setAttribute('aria-expanded', 'false'); }
+  fab.addEventListener('click', () => box.classList.contains('open') ? close() : open());
+  $('cbX').addEventListener('click', () => { close(); fab.focus(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && box.classList.contains('open')) { close(); fab.focus(); } });
+
+  try { if (localStorage.getItem(KEY + '-seen')) fab.classList.add('seen'); else setTimeout(() => { if (!box.classList.contains('open')) { tip.classList.add('on'); setTimeout(() => tip.classList.remove('on'), 6000); } }, 9000); } catch {}
+
+  const grow = () => { inp.style.height = 'auto'; inp.style.height = Math.min(inp.scrollHeight, 120) + 'px'; go.disabled = busy || !inp.value.trim(); };
+  inp.addEventListener('input', grow);
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } });
+  sug.addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
+  form.addEventListener('submit', (e) => { e.preventDefault(); send(inp.value); });
+
+  async function send(text) {
+    text = text.trim();
+    if (!text || busy) return;
+    busy = true; inp.value = ''; grow(); sug.innerHTML = '';
+    msgs.push({ role: 'user', content: text }); save();
+    add('user', text);
+    const el = add('assistant', null);
+    let out = '';
+    try {
+      const r = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: msgs }) });
+      if (!r.ok || !r.body) {
+        out = r.status === 429 ? 'Most egy kicsit sok kérdés érkezett. Pár perc múlva szívesen folytatom, addig az Ajánlatkérés űrlapon is elérsz.'
+          : (r.status === 404 || r.status === 405 || r.status === 503) ? 'Ez az előnézet, itt még nem élek. A totopoto.com-on már válaszolok, addig az Ajánlatkérés űrlapon tudsz üzenni.'
+          : 'Valami hiba történt. Kérlek, próbáld újra, vagy használd az Ajánlatkérés űrlapot.';
+        el.innerHTML = fmt(out);
+      } else {
+        const rd = r.body.getReader(), dec = new TextDecoder();
+        for (;;) {
+          const { done, value } = await rd.read();
+          if (done) break;
+          out += dec.decode(value, { stream: true });
+          el.innerHTML = fmt(out);
+          log.scrollTop = log.scrollHeight;
+        }
+        if (!out.trim()) { out = 'Most nem érem el a választ, kérlek próbáld újra.'; el.innerHTML = fmt(out); }
+        else { msgs.push({ role: 'assistant', content: out }); save(); }
+      }
+    } catch {
+      out = 'Ez az előnézet, itt még nem élek. A totopoto.com-on már válaszolok, addig az Ajánlatkérés űrlapon tudsz üzenni.';
+      el.innerHTML = fmt(out);
+    }
+    if (/ajánlat|konzultáci|űrlap/i.test(out)) cta();
+    if (msgs[msgs.length - 1].role === 'user') msgs.pop(), save();
+    busy = false; grow();
+  }
+})();
 </script>
 </body>
 </html>

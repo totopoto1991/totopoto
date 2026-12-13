@@ -4,7 +4,8 @@
 - `index.html` – a weboldal
 - `favicon.svg`, `logo.svg` – logó és böngészőikon
 - `api/send.js` – szerverfunkció, ami az ajánlatkérést e-mailben elküldi (Resend szolgáltatással)
-- `package.json` – a projekt alapadatai
+- `api/chat.js` – az AI csetbot szerverfunkciója (Claude API)
+- `package.json` – a projekt alapadatai és függőségei
 
 ## 1. Resend fiók (e-mail küldéshez)
 1. Regisztrálj a https://resend.com oldalon **a totopoto1991@gmail.com címmel** (ingyenes csomag: havi 3000 e-mail).
@@ -28,7 +29,17 @@ npx vercel --prod                              # éles telepítés
 ```
 Ugyanez a weben is beállítható: Vercel → projekt → **Settings → Environment Variables**.
 
-Opcionális: `FROM_EMAIL` – saját domain hitelesítése után pl. `totopoto <hello@totopoto.com>`.
+Opcionális: `FROM_EMAIL` – saját domain hitelesítése után pl. `totopoto <ajanlat@totopoto.com>`.
+
+## AI csetbot (Claude API)
+1. Lépj be a [platform.claude.com](https://platform.claude.com) oldalra, a **Billing** alatt tölts fel egyenleget (pl. 5–10 dollár), és állíts be havi költségkorlátot (**Limits**).
+2. Az **API Keys** alatt hozz létre egy kulcsot.
+3. Vercelben add hozzá környezeti változóként: `ANTHROPIC_API_KEY` = a kulcs. Utána **Redeploy**.
+4. Opcionális: `CHAT_MODEL`. Alapból `claude-opus-5-5` (a legokosabb, kb. 3–8 Ft egy válasz). Ha olcsóbbat szeretnél, `claude-haiku-5-5` (1 Ft alatt válaszonként).
+
+Kulcs nélkül a csetbot gomb megjelenik, de udvariasan az ajánlatkérő űrlaphoz irányít.
+
+Fontos: környezeti változó módosítása után mindig kell egy **Redeploy** (Deployments → a legutóbbi → ⋯ → Redeploy), különben az oldal a régi értékekkel fut.
 
 ## Alternatíva: GitHub + Vercel import
 1. Töltsd fel a mappát egy GitHub repóba.
@@ -51,6 +62,5 @@ Ezután bármilyen címre lehet küldeni, nem csak a regisztrációs gmailre.
 Az élő oldalon küldj egy próba ajánlatkérést. Ha nem érkezik meg: Vercel → projekt → **Logs**, ott látszik a hiba oka (pl. hiányzó vagy hibás `RESEND_API_KEY`).
 
 ## Még cserélendő mintaadatok az oldalon
-- A látható e-mail cím (`hello@totopoto.com`) és a helyszín
-- A „Rólam” rész technológiái és a folyamat időtartamai
+- A folyamat időtartamai
 - Az ajánlatkérő űrlap költségkeret-kategóriái
