@@ -4,7 +4,6 @@
 - `index.html` – a weboldal
 - `favicon.svg`, `logo.svg` – logó és böngészőikon
 - `api/send.js` – szerverfunkció, ami az ajánlatkérést e-mailben elküldi (Resend szolgáltatással)
-- `api/chat.js` – az AI csetbot szerverfunkciója (Claude API)
 - `package.json` – a projekt alapadatai és függőségei
 
 ## 1. Resend fiók (e-mail küldéshez)
@@ -31,13 +30,8 @@ Ugyanez a weben is beállítható: Vercel → projekt → **Settings → Environ
 
 Opcionális: `FROM_EMAIL` – saját domain hitelesítése után pl. `totopoto <ajanlat@totopoto.com>`.
 
-## AI csetbot (Claude API)
-1. Lépj be a [platform.claude.com](https://platform.claude.com) oldalra, a **Billing** alatt tölts fel egyenleget (pl. 5–10 dollár), és állíts be havi költségkorlátot (**Limits**).
-2. Az **API Keys** alatt hozz létre egy kulcsot.
-3. Vercelben add hozzá környezeti változóként: `ANTHROPIC_API_KEY` = a kulcs. Utána **Redeploy**.
-4. Opcionális: `CHAT_MODEL`. Alapból `claude-opus-5-5` (a legokosabb, kb. 3–8 Ft egy válasz). Ha olcsóbbat szeretnél, `claude-haiku-5-5` (1 Ft alatt válaszonként).
-
-Kulcs nélkül a csetbot gomb megjelenik, de udvariasan az ajánlatkérő űrlaphoz irányít.
+## Csetbot
+A csetbot szabályalapú, a böngészőben fut: nincs hozzá API-kulcs, beállítás vagy költség. A válaszokat az `index.html` végén, a `KB` listában lehet szerkeszteni.
 
 Fontos: környezeti változó módosítása után mindig kell egy **Redeploy** (Deployments → a legutóbbi → ⋯ → Redeploy), különben az oldal a régi értékekkel fut.
 
