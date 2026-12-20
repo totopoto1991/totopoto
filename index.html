@@ -402,6 +402,25 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
 @media(max-width:560px){.gm{border-radius:22px;width:calc(100vw - 12px);height:calc(100dvh - 12px)}.gmh{padding:12px 12px 10px 16px}.gmh b{font-size:18px}.gmc{margin:0 8px}.gmf{padding:12px 16px 16px}.gmf .btn{width:100%}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.typed{clip-path:none}.rot span{transform:none;opacity:0}.rot span.on{opacity:1}.prog{display:none}</style>
+<script>
+  /* cookie consent state – read early so other scripts can check it */
+  (() => {
+    const K = 'totopoto-cookie', V = 1, MAX = 365 * 864e5;
+    let c = null;
+    try { c = JSON.parse(localStorage.getItem(K) || 'null'); } catch (_) {}
+    if (!c || c.v !== V || !(Date.now() - c.t < MAX)) c = null;
+    window.ck = {
+      key: K, ver: V, data: c,
+      ok: (cat) => cat === 'need' || !!(c && c[cat]),
+      set(func, stat) {
+        c = {v: V, t: Date.now(), func: !!func, stat: !!stat};
+        window.ck.data = c;
+        try { localStorage.setItem(K, JSON.stringify(c)); } catch (_) {}
+        document.dispatchEvent(new CustomEvent('ck:change', {detail: c}));
+      }
+    };
+  })();
+</script>
 </head>
 <body>
 <div class="prog" aria-hidden="true"></div>
@@ -666,7 +685,7 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
   </div>
   <div class="fbar">
     <a class="logo inv" href="#top" aria-label="totopoto – vissza az oldal tetejére"><span class="cd" aria-hidden="true"><i>&lt;</i>totopot<svg class="ro" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="33" r="22.5" fill="none" stroke="currentColor" stroke-width="9.5"/><g class="eyes"><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" class="eys" stroke-width="4" stroke-linecap="round"/></g><rect x="0" y="27" width="5" height="12" rx="2.5" class="ey"/><rect x="55" y="27" width="5" height="12" rx="2.5" class="ey"/><g class="ant"><path d="M30 10V1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="-2" r="5" class="ey"/></g></svg><em>/</em><i>&gt;</i></span></a>
-    <nav class="flinks" aria-label="Lábléc"><a href="#szolgaltatasok">Szolgáltatások</a><a href="#folyamat">Folyamat</a><a href="#gyik">GYIK</a><a href="#ajanlat">Ajánlatkérés</a></nav>
+    <nav class="flinks" aria-label="Lábléc"><a href="#szolgaltatasok">Szolgáltatások</a><a href="#folyamat">Folyamat</a><a href="#gyik">GYIK</a><a href="#ajanlat">Ajánlatkérés</a><button class="cklink" type="button" data-ck="open">Cookie-beállítások</button></nav>
     <span>© 2026 totopoto · Szabó Tamás</span>
   </div>
   <div class="eggrow"><button class="egg" id="egg" type="button" aria-label="Rejtett játék: pingvinröptetés" title="Psszt… kattints rám!"><svg viewBox="0 0 44 40" aria-hidden="true"><ellipse cx="22" cy="28" rx="14" ry="13.5" fill="#3d4370"/><path class="fl" d="M34.5 26c4-1 6.5-4.5 6.5-8-3 .5-5.5 3-7.5 6z" fill="#3d4370"/><ellipse cx="22" cy="30.5" rx="9.5" ry="9.5" fill="#fff"/><ellipse cx="22" cy="21.5" rx="10" ry="6.5" fill="#fff"/><ellipse cx="18" cy="21.5" rx="2.2" ry="2.5" fill="#1b1f3c"/><ellipse cx="26" cy="21.5" rx="2.2" ry="2.5" fill="#1b1f3c"/><circle cx="18.7" cy="20.6" r=".8" fill="#fff"/><circle cx="26.7" cy="20.6" r=".8" fill="#fff"/><ellipse cx="14.5" cy="25" rx="2.2" ry="1.3" fill="#ff8ca0" opacity=".6"/><ellipse cx="29.5" cy="25" rx="2.2" ry="1.3" fill="#ff8ca0" opacity=".6"/><path d="M20.3 24.5q1.7-1 3.4 0-1.7 3-3.4 0z" fill="#ff9f43"/><path d="M8 33.5c0 .8 6 2.5 14 2.5s14-1.7 14-2.5" stroke="#c9f25c" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button></div>
@@ -883,7 +902,7 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
     const KEY = 'totopoto-pingvin';
     let save = {best:0, top:[]};
     try { save = Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) {}
-    const store = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (_) {} };
+    const store = () => { if (!window.ck || !ck.ok('func')) return; try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (_) {} };
     const REST = {x:0, y:100}, MAXPULL = 110, POW = .17, GR = .26, R = 15, VIEW = 440;
     let S, k = 1, Wc = 0, Hc = 0, raf = 0, last = 0, acc = 0, flakes = [], down = null;
     const reset = () => {
@@ -1350,7 +1369,7 @@ body.mm-open .cb-fab,body.mm-open .cb-tip{opacity:0;pointer-events:none}
 
   function open() {
     box.classList.add('open'); fab.setAttribute('aria-expanded', 'true'); fab.classList.add('seen'); tip.classList.remove('on');
-    try { localStorage.setItem(KEY + '-seen', '1'); } catch {}
+    if (window.ck && ck.ok('func')) try { localStorage.setItem(KEY + '-seen', '1'); } catch {}
     if (!log.children.length) render();
     setTimeout(() => { if (matchMedia('(hover:hover)').matches) inp.focus(); }, 350);
   }
@@ -1385,6 +1404,143 @@ body.mm-open .cb-fab,body.mm-open .cb-tip{opacity:0;pointer-events:none}
     }, wait);
   }
 })();
+</script>
+<style>
+/* ---------- cookie consent ---------- */
+.ckb{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:58;width:min(430px,calc(100vw - 36px));background:#fff;color:var(--ink);border-radius:24px;padding:22px 22px 18px;box-shadow:0 30px 70px -20px rgba(14,16,32,.45),0 0 0 1px rgba(14,16,32,.06);transform:translateY(24px) scale(.97);opacity:0;visibility:hidden;transition:transform .5s var(--ease),opacity .35s,visibility 0s .5s}
+.ckb.on{transform:none;opacity:1;visibility:visible;transition:transform .5s var(--ease),opacity .35s}
+.ckb .ckb-h{display:flex;align-items:center;gap:12px;margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.ckb-ic{flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--ink);color:var(--lime)}
+.ckb p{margin:0 0 16px;font-size:14.5px;line-height:1.55;color:var(--mute)}
+.ckb-a{display:flex;flex-wrap:wrap;gap:8px}
+.ckb-a .ckbtn{flex:1 1 auto}
+.ckbtn{font:inherit;font-size:14.5px;font-weight:600;border:0;cursor:pointer;border-radius:999px;padding:11px 18px;transition:background .25s,box-shadow .25s,color .25s,transform .2s}
+.ckbtn:active{transform:scale(.97)}
+.ckbtn.pri{background:var(--ink);color:#fff}
+.ckbtn.pri:hover{background:var(--blue)}
+.ckbtn.sec{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.ckbtn.sec:hover{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.ckbtn.txt{background:none;color:var(--blue);padding:11px 10px}
+.ckbtn.txt:hover{background:var(--bsoft)}
+.ckd{border:0;padding:0;border-radius:28px;width:min(600px,calc(100vw - 20px));max-height:min(760px,calc(100dvh - 20px));background:#fff;color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.6);overflow:hidden}
+.ckd[open]{display:flex;flex-direction:column;animation:gmin .5s var(--ease)}
+.ckd::backdrop{background:rgba(8,10,22,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ckd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px 6px}
+.ckd-top h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.ckd-x{flex:none;width:40px;height:40px;border-radius:12px;border:0;background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.ckd-x:hover{background:var(--line)}
+.ckd-body{overflow:auto;padding:6px 24px 8px}
+.ckd-body>p{margin:0 0 14px;font-size:14.5px;color:var(--mute);line-height:1.55}
+.ckc{border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px;background:var(--bg)}
+.ckc-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.ckc-row b{font-size:15.5px}
+.ckc p{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mute)}
+.ckc small{display:block;margin-top:6px;font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;color:#8a8ea3}
+.ckc .always{font-size:12.5px;font-weight:600;color:var(--blue);background:var(--bsoft);padding:5px 10px;border-radius:999px;white-space:nowrap}
+.sw{position:relative;flex:none;width:50px;height:30px}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.sw span{position:absolute;inset:0;border-radius:999px;background:#d4d7e3;transition:background .3s}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(14,16,32,.25);transition:transform .35s var(--ease)}
+.sw input:checked+span{background:var(--blue)}
+.sw input:checked+span::after{transform:translateX(20px)}
+.sw input:focus-visible+span{outline:3px solid var(--blue);outline-offset:3px}
+.ckd-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:14px 24px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.ckd-foot .ckbtn{flex:1 1 auto;white-space:nowrap;padding:11px 16px}
+.flinks button.cklink{font:inherit;color:#c9ccdc;background:none;border:0;padding:10px 12px;border-radius:999px;cursor:pointer}
+.flinks button.cklink:hover{background:rgba(255,255,255,.06);color:#fff}
+@media(max-width:560px){
+  .ckb{left:10px;right:10px;width:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:18px 18px 14px}
+  .ckb-a .ckbtn.txt{flex-basis:100%;order:3}
+  .ckd-foot{flex-direction:column-reverse}
+  .ckd-foot .ckbtn{flex:none;padding:12px 18px}
+  body.ck-up .cb-fab,body.ck-up .cb-tip{opacity:0;pointer-events:none}
+}
+</style>
+
+<div class="ckb" id="ckb" role="region" aria-label="Cookie-hozzájárulás" aria-hidden="true">
+  <p class="ckb-h"><span class="ckb-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.5A9 9 0 1 1 11.5 3a3.5 3.5 0 0 0 4 4 3.5 3.5 0 0 0 5.5 5.5z"/><circle cx="8.5" cy="11" r=".8" fill="currentColor"/><circle cx="12" cy="16" r=".8" fill="currentColor"/><circle cx="15.5" cy="12.5" r=".8" fill="currentColor"/></svg></span>Sütik, röviden</p>
+  <p>Az oldal működéséhez szükséges tárolást mindig használom. Ha engedélyezed, a böngésződ megjegyzi a játékrekordodat és a csetbot állapotát is, és névtelen látogatottsági statisztikát gyűjthetek. Követő- vagy hirdetési sütit nem használok.</p>
+  <div class="ckb-a">
+    <button class="ckbtn pri" type="button" data-ck="all">Elfogadom</button>
+    <button class="ckbtn sec" type="button" data-ck="none">Csak a szükségesek</button>
+    <button class="ckbtn txt" type="button" data-ck="open">Beállítások</button>
+  </div>
+</div>
+
+<dialog class="ckd" id="ckd" aria-labelledby="ckdt">
+  <div class="ckd-top">
+    <h2 id="ckdt">Cookie-beállítások</h2>
+    <button class="ckd-x" type="button" data-ck="close" aria-label="Bezárás"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ckd-body">
+    <p>Itt döntheted el, mit tárolhat az oldal a böngésződben. A választásodat bármikor módosíthatod a lábléc „Cookie-beállítások” linkjén.</p>
+    <div class="ckc">
+      <div class="ckc-row"><b>Szükséges</b><span class="always">Mindig aktív</span></div>
+      <p>Az oldal alapvető működéséhez kell: a cookie-választásod megjegyzése és a csetbot beszélgetése, amíg a lap nyitva van.</p>
+      <small>totopoto-cookie · totopoto-chat (munkamenet)</small>
+    </div>
+    <div class="ckc">
+      <div class="ckc-row"><label for="ck-func"><b>Funkcionális</b></label><span class="sw"><input type="checkbox" id="ck-func" role="switch"><span></span></span></div>
+      <p>Megjegyzi a pingvines játék rekordjait és ranglistáját, és hogy láttad-e már a csetbot üdvözlését.</p>
+      <small>totopoto-pingvin · totopoto-chat-seen</small>
+    </div>
+    <div class="ckc">
+      <div class="ckc-row"><label for="ck-stat"><b>Statisztika</b></label><span class="sw"><input type="checkbox" id="ck-stat" role="switch"><span></span></span></div>
+      <p>Névtelen látogatottsági adatok (Vercel Web Analytics) arról, mely oldalrészek érdekesek. Nem azonosít téged és nem követ más oldalakon.</p>
+      <small>Vercel Web Analytics · süti nélkül</small>
+    </div>
+  </div>
+  <div class="ckd-foot">
+    <button class="ckbtn sec" type="button" data-ck="none">Csak a szükségesek</button>
+    <button class="ckbtn sec" type="button" data-ck="save">Kiválasztottak mentése</button>
+    <button class="ckbtn pri" type="button" data-ck="all">Mindet elfogadom</button>
+  </div>
+</dialog>
+
+<script>
+  /* ---------- cookie consent UI ---------- */
+  (() => {
+    const ck = window.ck, bar = document.getElementById('ckb'), dlg = document.getElementById('ckd');
+    const fF = document.getElementById('ck-func'), fS = document.getElementById('ck-stat');
+    const FUNC_KEYS = ['totopoto-pingvin', 'totopoto-chat-seen'];
+    const showBar = (on) => {
+      bar.classList.toggle('on', on); bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+      bar.inert = !on; document.body.classList.toggle('ck-up', on);
+    };
+    const openDlg = () => {
+      fF.checked = ck.ok('func'); fS.checked = ck.ok('stat');
+      if (!dlg.open) dlg.showModal();
+    };
+    const closeDlg = () => { if (dlg.open) dlg.close(); };
+    let stats = false;
+    const apply = () => {
+      if (!ck.ok('func')) FUNC_KEYS.forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+      if (ck.ok('stat') && !stats) {
+        stats = true;
+        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+        const s = document.createElement('script'); s.defer = true; s.src = '/_vercel/insights/script.js';
+        document.head.appendChild(s);
+      }
+    };
+    const choose = (func, stat) => {
+      const hadStats = stats;
+      ck.set(func, stat); apply(); showBar(false); closeDlg();
+      if (hadStats && !stat) location.reload();
+    };
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ck]'); if (!b) return;
+      const a = b.dataset.ck;
+      if (a === 'all') choose(true, true);
+      else if (a === 'none') choose(false, false);
+      else if (a === 'save') choose(fF.checked, fS.checked);
+      else if (a === 'open') openDlg();
+      else if (a === 'close') closeDlg();
+    });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(); });
+    dlg.addEventListener('close', () => { if (!ck.data) showBar(true); });
+    bar.inert = true;
+    if (ck.data) apply(); else setTimeout(() => showBar(true), 900);
+  })();
 </script>
 </body>
 </html>
