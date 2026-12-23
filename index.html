@@ -156,7 +156,6 @@ h1 .w>span{display:inline-block;animation:wup .9s var(--ease) both;animation-del
 .stage{perspective:1200px}
 .st{position:relative;aspect-ratio:1/0.96;border-radius:36px;background:radial-gradient(120% 90% at 80% 0%,#6a7fff 0,transparent 55%),linear-gradient(160deg,#4560f5,#2c41cf);box-shadow:0 40px 80px -40px rgba(47,69,216,.75),inset 0 1px 0 rgba(255,255,255,.25);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);overflow:hidden;animation:fade 1s .2s var(--ease) both}
 .st::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,70%) var(--my,20%),rgba(255,255,255,.18),transparent 45%);pointer-events:none}
-.st svg{position:absolute;inset:0;width:100%;height:100%}
 @media(max-width:960px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-width:640px;width:100%;margin:0 auto}}
 
 /* sections */
@@ -401,6 +400,101 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
 @media(max-height:560px){.gmh small,.gtop{display:none}.gmh{padding:8px 10px 6px 16px}.gmf{padding:8px 16px 10px}.gmf .btn{min-height:40px}}
 @media(max-width:560px){.gm{border-radius:22px;width:calc(100vw - 12px);height:calc(100dvh - 12px)}.gmh{padding:12px 12px 10px 16px}.gmh b{font-size:18px}.gmc{margin:0 8px}.gmf{padding:12px 16px 16px}.gmf .btn{width:100%}}
 
+
+/* ---------- refresh ---------- */
+.band{padding-block:clamp(60px,7.4vw,108px)}
+h2{font-size:clamp(34px,4.7vw,66px);font-weight:800}
+.hero{padding-top:calc(90px + clamp(30px,3.6vw,54px))}
+.hero .wrap{display:block}
+h1{font-size:clamp(36px,5.7vw,84px);letter-spacing:-.05em;line-height:1}
+.hsub{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 60px;align-items:end;margin:30px 0 44px}
+.hero .hsub .lead{margin:0;max-width:62ch}
+.stage{max-width:none}
+.st{aspect-ratio:auto;padding:22px 34px 46px;border-radius:36px}
+.tabs{position:relative;display:flex;gap:4px;width:fit-content;max-width:100%;margin:0 auto;padding:5px;border-radius:999px;background:rgba(14,16,32,.24);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px Geist,sans-serif;color:#fff;background:none;border:0;border-radius:999px;min-height:44px;padding:0 20px;cursor:pointer;transition:background .3s,color .3s}
+.tabs button:hover{background:rgba(255,255,255,.14)}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.tabs button:focus-visible{outline-color:var(--lime);outline-offset:-3px}
+.scs{position:relative;display:grid;margin-top:34px}
+.sc{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1.5fr) 44px minmax(0,1fr);align-items:center;min-height:310px;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.sc.on{opacity:1;visibility:visible;transition:opacity .4s .15s}
+.sc .pc{transform:translateY(22px) scale(.97);transition:transform .7s var(--ease)}
+.sc.on .pc{transform:none}.sc.on .pc:nth-child(3){transition-delay:.12s}.sc.on .pc:nth-child(5){transition-delay:.24s}
+.ln{height:3px;background:radial-gradient(circle,var(--lime) 1.5px,transparent 2px) 0 50%/11px 3px;animation:lnm 1s linear infinite}
+@keyframes lnm{to{background-position:11px 50%}}
+.k{background:#fff;color:var(--ink);border-radius:22px;padding:22px 24px;font-size:16px;line-height:1.45;box-shadow:0 26px 50px -26px rgba(8,14,70,.75)}
+.k small{display:block;font-size:14px;color:var(--mute)}.k b{font-weight:650;letter-spacing:-.015em}.k p{color:var(--mute);font-size:15px;margin-top:4px}
+.k.lime{background:var(--lime)}.k.lime small,.k.lime p{color:#3a4710}.k.lime b,.pc.side .k>b{display:block;font-size:20px;line-height:1.2}
+.k.dark{background:var(--ink);color:#fff}
+.k .h{display:block;font-size:20px;margin-bottom:8px}
+.k .r{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
+.k .s{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #282c49}.k .s svg{width:20px;height:20px}.k .s circle{fill:var(--lime)}.k .s path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.k .bt{display:inline-block;background:var(--blue);color:#fff;font-weight:600;border-radius:999px;padding:9px 18px;font-size:15px;margin-top:16px}.k .bt.wide{display:block;text-align:center;padding:12px;margin-top:8px}
+.srch{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;margin-bottom:14px}.k .lk{color:var(--blue)}
+.k.win{padding:0;overflow:hidden}.tb{display:flex;gap:7px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}.tb i{width:10px;height:10px;border-radius:50%;background:var(--line)}.tb span{margin-left:10px}
+.page{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:22px;padding:28px 28px 30px;align-items:center}.page strong{display:block;font-size:31px;line-height:1.06;letter-spacing:-.04em;font-weight:750}.page p{margin-top:10px}
+.prod svg{display:block;width:100%;margin-bottom:14px}.doc{display:block;width:100%;margin-top:16px}
+.code{display:grid;font:500 14px/1.85 "Geist Mono",monospace;white-space:nowrap;padding:22px 20px;color:#fff;letter-spacing:-.03em}.code u{text-decoration:none;color:#9aa6ff}.code em{font-style:normal;color:var(--lime)}.code q{color:#ffc2d1}.code q::before,.code q::after{content:'"'}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:10px}.who .ro{width:34px;height:34px;transform:none}
+.k .m{width:fit-content;max-width:86%;background:var(--soft);border-radius:16px;padding:10px 15px;margin-top:8px}.k .m.o{margin-left:auto;background:var(--blue);color:#fff}
+.trust{justify-content:center;margin-top:28px;font-size:15px}
+
+.card{padding:0 clamp(24px,2.6vw,36px) clamp(24px,2.6vw,34px);gap:12px}
+.card h3{font-size:27px;letter-spacing:-.035em}
+.vis{margin:0 -8px 12px;height:216px;display:flex;align-items:flex-end;overflow:hidden;transition:transform .6s var(--ease)}
+.vis svg{width:100%;max-height:200px;display:block}
+.card:hover .vis{transform:translateY(-4px)}
+.c1 .vis,.c5 .vis{border-radius:0 0 14px 14px}
+
+.about .wrap{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,4.500vw,72px)}
+.face{position:relative;align-self:stretch;min-height:420px;border-radius:32px;background:radial-gradient(120% 90% at 80% 0%,#6a7fff 0,transparent 55%),linear-gradient(160deg,#4560f5,#2c41cf);color:#fff;display:grid;place-items:center}
+.face .ro{width:46%;height:auto;margin:0;align-self:center;transform:none}.face .ro .ey{fill:var(--lime)}.face .ro .eys{stroke:var(--lime)}
+.face span{position:absolute;left:20px;bottom:20px;background:#fff;color:var(--ink);font-weight:600;font-size:15px;border-radius:999px;padding:8px 16px}
+.about .fw{grid-column:1/-1}
+.facts{grid-template-columns:repeat(4,minmax(0,1fr))}
+.about .lead{max-width:64ch}
+
+.steps{margin-top:60px;gap:0;counter-reset:none}
+.steps li{position:relative;background:none;box-shadow:none;border-radius:0;padding:34px 30px 0 0;border-top:3px solid var(--blue);display:flex;flex-direction:column}
+.steps li:hover{transform:none;box-shadow:none}
+.steps li::before{content:"";position:absolute;top:-13px;left:0;width:23px;height:23px;border-radius:50%;background:var(--bg);border:6px solid var(--blue)}
+.steps li:last-child::before{background:var(--lime);border-color:var(--ink)}
+.steps small{font:800 30px/1.1 Geist,sans-serif;letter-spacing:-.04em;background:none;padding:0;margin-bottom:14px}
+.get{margin-top:auto;font-weight:600;font-size:16px;line-height:1.35}.steps p{margin-bottom:22px}
+.get span{display:block;font-size:14px;font-weight:500;color:var(--mute);margin-bottom:3px}
+
+
+@media(max-width:960px){
+  .hsub{grid-template-columns:minmax(0,1fr)}
+  .st{padding:16px 16px 28px}
+  .tabs{margin:0;width:auto}
+  .scs{margin-top:22px}
+  .sc{grid-template-columns:minmax(0,1fr);gap:12px;align-content:start;min-height:0}
+  .ln,.sc .pc:first-child{display:none}
+  .stage{max-width:640px}
+  .about .wrap{grid-template-columns:minmax(0,1fr)}
+  .face{min-height:300px}.face .ro{width:150px}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{gap:44px 0}
+}
+@media(max-width:640px){
+  h1{font-size:9.7vw;line-height:1.03}h1 br{display:none}h1 .w:last-child{display:block}
+  .hero{padding-top:104px}
+  .hsub{margin:22px 0 30px}
+  h1 .wr{display:block}
+  .st{border-radius:26px}
+  .k{border-radius:18px;padding:18px}
+  .page{grid-template-columns:minmax(0,1fr) 96px;gap:14px;padding:20px 18px}.page strong{font-size:24px}
+  .trust{justify-content:flex-start}
+  .vis{height:200px}.c1 .vis,.c5 .vis{height:158px}.facts{grid-template-columns:minmax(0,1fr)}.facts div{padding:16px 20px}
+  .card h3{font-size:clamp(20px,6.4vw,25px)}
+  .steps li{border-top:0;border-left:3px solid var(--blue);padding:0 0 38px 28px;margin-left:10px}
+  .steps{gap:0}
+  .steps li::before{top:2px;left:-13px}
+  .steps li:last-child{border-color:transparent}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.typed{clip-path:none}.rot span{transform:none;opacity:0}.rot span.on{opacity:1}.prog{display:none}</style>
 <script>
   /* cookie consent state – read early so other scripts can check it */
@@ -462,99 +556,29 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
 <section class="band hero">
   <div class="aur" aria-hidden="true"><i></i><i></i><div class="grid"></div></div>
   <div class="wrap">
-    <div>
-      <div class="pill fade"><b>Szabad kapacitás</b><span class="shim">AI-megoldások kis- és középvállalkozásoknak</span></div>
-      <h1 aria-label="Egyénre szabott weboldal, webshop, chatbot, automatizálás és AI-megoldás a vállalkozásodnak.">
-        <span aria-hidden="true">
-          <span class="w"><span style="--i:0">Egyénre</span></span>
-          <span class="w"><span style="--i:1">szabott</span></span><br>
-          <span class="w"><span style="--i:2"><span class="rot" id="rot"><span class="on">weboldal</span><span>webshop</span><span>chatbot</span><span>automatizálás</span><span>AI-megoldás</span></span></span></span><br>
-          <span class="w"><span style="--i:3">a</span></span>
-          <span class="w"><span style="--i:4">vállalkozásodnak.</span></span>
-        </span>
-      </h1>
+    <h1 aria-label="Egyénre szabott weboldal, webshop, chatbot, automatizálás és AI-megoldás a vállalkozásodnak.">
+      <span aria-hidden="true">
+        <span class="w"><span style="--i:0">Egyénre</span></span>
+        <span class="w"><span style="--i:1">szabott</span></span>
+        <span class="w wr"><span style="--i:2"><span class="rot" id="rot"><span class="on">weboldal</span><span>webshop</span><span>chatbot</span><span>automatizálás</span><span>AI-megoldás</span></span></span></span><br>
+        <span class="w"><span style="--i:3">a&nbsp;vállalkozásodnak.</span></span>
+      </span>
+    </h1>
+    <div class="hsub">
       <p class="lead fade f1">Szabó Tamás vagyok, informatikus. Olyan digitális megoldásokat fejlesztek, amelyek a te folyamataidhoz igazodnak: időt szabadítanak fel, gyorsabbá teszik az ügyfélkiszolgálást, és segítenek új megrendelőket szerezni.</p>
       <div class="cta fade f2">
         <a class="btn b-main mag" href="#ajanlat">Ingyenes konzultáció <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn b-soft mag" href="#szolgaltatasok">Szolgáltatások</a>
       </div>
-      <div class="trust fade f3">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Fix, írásos árajánlat</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Egy kézben a teljes projekt</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Érthető, szakzsargon nélkül</span>
+    </div>
+    <div class="stage fade f3" id="stage">
+      <div class="st" id="st">
+        <div class="tabs" id="tabs" role="group" aria-label="Bemutató választása"><button type="button" aria-pressed="true">Weboldal</button><button type="button" aria-pressed="false">Webshop</button><button type="button" aria-pressed="false">Chatbot</button><button type="button" aria-pressed="false">Automatizálás</button><button type="button" aria-pressed="false">Egyedi AI</button></div>
+        <div class="scs" id="scs" aria-hidden="true"></div>
       </div>
     </div>
-
-    <div class="stage" id="stage" aria-hidden="true">
-      <div class="st" id="st">
-        <svg viewBox="0 0 560 540" font-family="Geist,Inter,sans-serif">
-          <g fill="none" stroke="#c9f25c" stroke-width="2.4" stroke-linecap="round" opacity=".9">
-            <path class="flow" d="M226 170C270 170 270 120 300 112"/>
-            <path class="flow" d="M130 336C130 370 110 380 110 396"/>
-            <path class="flow" d="M276 460C300 460 310 460 330 456"/>
-          </g>
-          <g class="fl1"><g transform="translate(286 40)">
-            <rect y="14" width="250" height="250" rx="22" fill="#0b1680" opacity=".35"/>
-            <rect width="250" height="250" rx="22" fill="#0e1020"/>
-            <circle cx="22" cy="22" r="5" fill="#ff5f57"/><circle cx="38" cy="22" r="5" fill="#febc2e"/><circle cx="54" cy="22" r="5" fill="#28c840"/>
-            <text x="178" y="26" font-size="11" fill="#6b6e86" font-family="Geist Mono,monospace">agent.ts</text>
-            <g font-family="Geist Mono,monospace" font-size="12.5">
-              <text class="typed t1" x="20" y="66"><tspan fill="#9aa6ff">const</tspan><tspan fill="#fff"> bot </tspan><tspan fill="#6b6e86">=</tspan><tspan fill="#c9f25c"> totopoto</tspan><tspan fill="#fff">({</tspan></text>
-              <text class="typed t2" x="36" y="92"><tspan fill="#a6a9bd">ceg: </tspan><tspan fill="#ffc2d1">"a te céged"</tspan><tspan fill="#fff">,</tspan></text>
-              <text class="typed t3" x="36" y="118"><tspan fill="#a6a9bd">tudas: </tspan><tspan fill="#ffc2d1">"GYIK, árak"</tspan><tspan fill="#fff">,</tspan></text>
-              <text class="typed t4" x="36" y="144"><tspan fill="#a6a9bd">nyelv: </tspan><tspan fill="#ffc2d1">"magyar"</tspan><tspan fill="#fff">,</tspan></text>
-              <text class="typed t5" x="36" y="170"><tspan fill="#a6a9bd">nyitva: </tspan><tspan fill="#9aa6ff">"0-24"</tspan></text>
-              <text class="typed t6" x="20" y="196" fill="#fff">});</text>
-              <text class="typed t7" x="20" y="228"><tspan fill="#9aa6ff">await</tspan><tspan fill="#fff"> bot.</tspan><tspan fill="#c9f25c">indit</tspan><tspan fill="#fff">()</tspan></text>
-            </g>
-            <rect class="cur" x="166" y="217" width="8" height="14" fill="#c9f25c"/>
-          </g></g>
-          <g class="fl2"><g transform="translate(24 60)">
-            <rect y="16" width="226" height="262" rx="22" fill="#0b1680" opacity=".35"/>
-            <rect width="226" height="262" rx="22" fill="#fff"/>
-            <circle cx="30" cy="32" r="14" fill="#3b56f0"/>
-            <path d="M24 32h12M30 26v12" stroke="#c9f25c" stroke-width="2.4" stroke-linecap="round"/>
-            <text x="52" y="29" font-size="13" font-weight="600" fill="#0e1020">Asszisztens</text>
-            <circle cx="56" cy="42" r="3.5" fill="#28c840"/><text x="64" y="46" font-size="11" fill="#5b5f73">online</text>
-            <g class="pop p1"><rect x="16" y="66" width="160" height="40" rx="14" fill="#eff1f7"/>
-            <text x="28" y="84" font-size="12" fill="#0e1020">Jó napot! Szombaton</text>
-            <text x="28" y="99" font-size="12" fill="#0e1020">is nyitva vannak?</text></g>
-            <g class="pop p2"><rect x="46" y="116" width="164" height="56" rx="14" fill="#3b56f0"/>
-            <text x="58" y="136" font-size="12" fill="#fff">Igen, 9 és 13 óra között.</text>
-            <text x="58" y="151" font-size="12" fill="#fff">Foglaljak Önnek egy</text>
-            <text x="58" y="166" font-size="12" fill="#fff">időpontot?</text></g>
-            <g class="pop p3"><rect x="16" y="182" width="96" height="30" rx="14" fill="#eff1f7"/>
-            <text x="28" y="201" font-size="12" fill="#0e1020">Igen, köszönöm!</text></g>
-            <rect x="16" y="226" width="194" height="24" rx="12" fill="none" stroke="#e1e4ee"/>
-            <g class="dots" fill="#a6a9bd"><circle cx="30" cy="238" r="2.6"/><circle cx="39" cy="238" r="2.6"/><circle cx="48" cy="238" r="2.6"/></g>
-          </g></g>
-          <g class="fl3"><g transform="translate(24 396)">
-            <rect y="12" width="252" height="120" rx="22" fill="#0b1680" opacity=".35"/>
-            <rect width="252" height="120" rx="22" fill="#c9f25c"/>
-            <text x="20" y="30" font-size="13" font-weight="600" fill="#0e1020">Automatizálás</text>
-            <circle class="pulse" cx="210" cy="26" r="5" fill="#0e1020"/>
-            <text x="166" y="30" font-size="11" fill="#3a4a0a" font-family="Geist Mono,monospace">fut</text>
-            <g font-size="12">
-              <rect x="20" y="42" width="212" height="30" rx="10" fill="#fff"/><text x="34" y="62" fill="#0e1020">Új ajánlatkérés érkezett</text>
-              <rect x="20" y="80" width="212" height="30" rx="10" fill="#0e1020"/><text x="34" y="100" fill="#fff">AI kategorizál, válaszol</text>
-            </g>
-          </g></g>
-          <g class="fl4"><g transform="translate(330 300)">
-            <rect y="12" width="206" height="86" rx="22" fill="#0b1680" opacity=".35"/>
-            <rect width="206" height="86" rx="22" fill="#fff"/>
-            <circle cx="40" cy="43" r="20" fill="#3b56f0"/>
-            <path d="M31 43l6 6 12-12" fill="none" stroke="#c9f25c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="72" y="39" font-size="14" font-weight="700" fill="#0e1020">Kész, elküldve</text>
-            <text x="72" y="58" font-size="12" fill="#5b5f73">emberi kéz nélkül</text>
-          </g></g>
-          <g transform="translate(330 420)">
-            <rect width="206" height="74" rx="22" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.22)"/>
-            <text x="20" y="30" font-size="12" fill="#dfe4ff">Megspórolt kézi munka</text>
-            <rect x="20" y="44" width="166" height="8" rx="4" fill="rgba(255,255,255,.18)"/>
-            <rect class="bar1" x="20" y="44" width="120" height="8" rx="4" fill="#c9f25c"/>
-          </g>
-        </svg>
-      </div>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Fix, írásos árajánlat</span><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Egy kézben a teljes projekt</span><span><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Érthető, szakzsargon nélkül</span>
     </div>
   </div>
 </section>
@@ -562,8 +586,8 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
 <section class="band" id="szolgaltatasok">
   <div class="wrap">
     <div class="head rv">
-      <div><span class="kick">Szolgáltatások</span><h2>Amiben számíthatsz rám</h2></div>
-      <p class="lead">Négy terület, egy közös cél: a technológia dolgozzon helyetted, ne te a technológiáért.</p>
+      <div><h2>Amiben számíthatsz rám</h2></div>
+      <p class="lead">Öt terület, egy közös cél: a technológia dolgozzon helyetted, ne te a technológiáért.</p>
     </div>
     <div class="bento" id="bento"></div>
   </div>
@@ -571,15 +595,14 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
 
 <section class="band about" id="rolam">
   <div class="wrap">
+    <div class="face rv" role="img" aria-label="Szabó Tamás"><svg class="ro" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="33" r="22.5" fill="none" stroke="currentColor" stroke-width="9.5"/><g class="eyes"><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" class="eys" stroke-width="4" stroke-linecap="round"/></g><rect x="0" y="27" width="5" height="12" rx="2.5" class="ey"/><rect x="55" y="27" width="5" height="12" rx="2.5" class="ey"/><g class="ant"><path d="M30 10V1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="-2" r="5" class="ey"/></g></svg><span>Ide kerül a fotód</span></div>
     <div class="rv">
-      <span class="kick">Rólam</span>
       <h2>Informatikus, aki az üzleti oldalt is érti.</h2>
       <p class="lead">Nem sablonmegoldásokat értékesítek. Minden projekt azzal kezdődik, hogy megismerem a vállalkozásodat: hogyan dolgoztok, hol vész el a legtöbb idő, és mi hozna valódi eredményt. A technológiát csak ezután választom ki.</p>
       <p class="lead" style="margin-top:14px">A modern mesterséges intelligencia eszközeit a meglévő rendszereidhez kapcsolom, legyen szó webshopról, CRM-ről, táblázatokról vagy levelezésről. Az eredmény egy olyan megoldás, amelyet a csapatod a mindennapokban is szívesen használ.</p>
     </div>
-    <div class="rv">
+    <div class="rv fw">
       <div class="facts" id="facts"></div>
-      <p class="note" style="margin-top:12px">A háttér és az eszközlista becslés, a saját adataidra igazítjuk.</p>
     </div>
   </div>
 </section>
@@ -587,10 +610,9 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
 <section class="band" id="folyamat">
   <div class="wrap">
     <div class="head rv">
-      <div><span class="kick">Folyamat</span><h2>Így dolgozunk együtt</h2></div>
+      <div><h2>Így dolgozunk együtt</h2></div>
       <p class="lead">Átlátható lépések, fix árajánlat és rendszeres egyeztetés. Mindig pontosan tudod, hol tart a projekt.</p>
     </div>
-    <div class="track" aria-hidden="true"><i></i></div>
     <ol class="steps" id="steps"></ol>
     <p class="note" style="margin-top:14px">Az időtartamok tájékoztató jellegűek, a pontos ütemezést az ajánlat tartalmazza.</p>
   </div>
@@ -599,7 +621,6 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
 <section class="band" id="gyik">
   <div class="wrap fgrid">
     <div class="rv">
-      <span class="kick">GYIK</span>
       <h2>Gyakori kérdések</h2>
       <p class="lead" style="margin-top:18px">Nem találod a választ? Írj bátran, szívesen segítek eligazodni.</p>
     </div>
@@ -611,7 +632,6 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
   <div class="aur" aria-hidden="true"><i></i><i></i></div>
   <div class="wrap qgrid">
     <div class="rv">
-      <span class="kick">Ajánlatkérés</span>
       <h2>Szabjuk rád a következő projektedet.</h2>
       <p class="lead">Három rövid lépés, nagyjából egy perc. Az adataid alapján felkészülten érkezem az első egyeztetésre.</p>
       <ol class="next">
@@ -725,10 +745,40 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
     ['c5','shop','Webshopok','Olyan webshop, ami éjjel is elad, amíg te alszol. Letisztult termékoldalak, gyors fizetés és automatikus visszaigazolás: a vásárlás pár kattintás, a kezelése pedig gyerekjáték.',['Online fizetés','Készlet és rendelések']],
     ['c2','bot','AI chatbotok','A nap 24 órájában válaszol az ügyfeleid kérdéseire, a saját tudásbázisod alapján, természetes magyar nyelven.',['Weboldal, Messenger','Időpontfoglalás']],
     ['c3','auto','Folyamatautomatizálás','Az ismétlődő adminisztratív feladatokat a rendszer végzi el helyetted, pontosan és fáradhatatlanul.',['E-mailek, számlák','Rendszerintegráció']],
-    ['c4','ai','Egyedi AI-megoldások','Ha nincs kész eszköz a problémádra, megtervezzük és megépítjük. Dokumentumfeldolgozástól a belső vállalati asszisztensig, a felmérés után a te igényeidre szabva.',['Dokumentumfeldolgozás','Belső AI-asszisztens','Tanácsadás és prototípus']]
+    ['c4','ai','Egyedi AI-megoldások','Ha nincs kész eszköz a problémádra, megtervezzük és megépítjük, a felmérés után a te igényeidre szabva.',['Dokumentumfeldolgozás','Belső AI-asszisztens','Tanácsadás']]
   ];
+  const vis = {
+    web:`<svg viewBox="0 0 460 190"><rect x="20" y="16" width="330" height="190" rx="14" fill="#fff" stroke="#d5daf0" stroke-width="1.5"/><path d="M20 46h330" stroke="#e1e4ee" stroke-width="1.5"/><g fill="#d5daf0"><circle cx="38" cy="31" r="4"/><circle cx="52" cy="31" r="4"/><circle cx="66" cy="31" r="4"/></g><rect x="44" y="70" width="140" height="13" rx="6.5" fill="#0e1020"/><rect x="44" y="91" width="104" height="13" rx="6.5" fill="#0e1020"/><rect x="44" y="118" width="128" height="7" rx="3.5" fill="#d5daf0"/><rect x="44" y="131" width="100" height="7" rx="3.5" fill="#d5daf0"/><rect x="44" y="152" width="78" height="24" rx="12" fill="#3b56f0"/><rect x="206" y="66" width="122" height="140" rx="12" fill="#e8ebff"/><circle cx="267" cy="118" r="30" fill="#3b56f0"/><path d="M253 118l10 10 19-20" fill="none" stroke="#c9f25c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="334" y="52" width="100" height="170" rx="18" fill="#0e1020"/><rect x="341" y="59" width="86" height="170" rx="12" fill="#fff"/><rect x="351" y="76" width="56" height="9" rx="4.5" fill="#0e1020"/><rect x="351" y="90" width="42" height="9" rx="4.5" fill="#0e1020"/><rect x="351" y="110" width="66" height="44" rx="8" fill="#e8ebff"/><rect x="351" y="164" width="66" height="20" rx="10" fill="#3b56f0"/></svg>`,
+    shop:`<svg viewBox="0 0 460 190"><g fill="#fff"><rect x="20" y="22" width="130" height="180" rx="16"/><rect x="165" y="22" width="130" height="180" rx="16"/><rect x="310" y="22" width="130" height="180" rx="16"/></g><g><rect x="32" y="34" width="106" height="92" rx="10" fill="#f1f3fd"/><path d="M66 58h38l5 58H61z" fill="#3b56f0"/><rect x="72" y="80" width="26" height="18" rx="3" fill="#c9f25c"/><rect x="177" y="34" width="106" height="92" rx="10" fill="#f1f3fd"/><path d="M206 66h42v32a16 16 0 0 1-16 16h-10a16 16 0 0 1-16-16z" fill="#0e1020"/><path d="M248 74h6a10 10 0 0 1 0 20h-6" fill="none" stroke="#0e1020" stroke-width="6"/><rect x="322" y="34" width="106" height="92" rx="10" fill="#f1f3fd"/><rect x="352" y="62" width="46" height="54" rx="8" fill="#9aa6ff"/><rect x="358" y="50" width="34" height="14" rx="4" fill="#0e1020"/></g><g font-family="Geist,sans-serif" font-size="14" font-weight="600" fill="#0e1020"><text x="34" y="150">3 900 Ft</text><text x="179" y="150">4 500 Ft</text><text x="324" y="150">6 200 Ft</text></g><g fill="#e8ebff"><rect x="32" y="160" width="106" height="24" rx="12"/><rect x="322" y="160" width="106" height="24" rx="12"/></g><rect x="177" y="160" width="106" height="24" rx="12" fill="#3b56f0"/><path d="M223 172l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    bot:`<svg viewBox="0 0 320 190"><rect x="84" y="14" width="216" height="44" rx="18" fill="#0e1020"/><text x="102" y="41" font-family="Geist,sans-serif" font-size="14.5" font-weight="500" fill="#fff">Van szabad hely péntekre?</text><g transform="translate(18 74) scale(.72)"><circle cx="30" cy="33" r="22.5" fill="#fff" stroke="#0e1020" stroke-width="9.5"/><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" stroke="#3b56f0" stroke-width="4" stroke-linecap="round"/><path d="M30 10V1" stroke="#0e1020" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="-2" r="5" fill="#0e1020"/></g><rect x="74" y="76" width="194" height="44" rx="18" fill="#fff"/><text x="92" y="103" font-family="Geist,sans-serif" font-size="14.5" font-weight="500" fill="#0e1020">Igen, 14.30-ra. Jó lesz?</text><rect x="196" y="136" width="104" height="40" rx="18" fill="#0e1020"/><text x="214" y="161" font-family="Geist,sans-serif" font-size="14.5" font-weight="500" fill="#fff">Tökéletes!</text></svg>`,
+    auto:`<svg viewBox="0 0 320 190"><path class="flow" d="M58 60C110 60 104 100 160 100S212 60 262 60M160 100C212 100 212 146 262 146" fill="none" stroke="#c9f25c" stroke-width="2.5" stroke-linecap="round"/><rect x="24" y="30" width="60" height="60" rx="18" fill="#262a4a"/><path d="M40 50h28v20H40zM40 51l14 11 14-11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><rect x="122" y="62" width="76" height="76" rx="24" fill="#c9f25c"/><g transform="translate(138.5 77) scale(.72)"><circle cx="30" cy="33" r="22.5" fill="none" stroke="#0e1020" stroke-width="9.5"/><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" stroke="#0e1020" stroke-width="4" stroke-linecap="round"/><path d="M30 10V1" stroke="#0e1020" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="-2" r="5" fill="#0e1020"/></g><rect x="236" y="30" width="60" height="60" rx="18" fill="#262a4a"/><path d="M255 46h22v30l-5.5-4-5.5 4-5.5-4-5.5 4zM261 55h10M261 62h10" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><rect x="236" y="116" width="60" height="60" rx="18" fill="#3b56f0"/><path d="M254 146l8 8 16-17" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    ai:`<svg viewBox="0 0 320 190"><path d="M36 16h92l30 30v156H36z" fill="#fff"/><path d="M128 16v30h30z" fill="#c3ccff"/><g fill="#d5daf0"><rect x="52" y="44" width="58" height="8" rx="4"/><rect x="52" y="64" width="88" height="7" rx="3.5"/><rect x="52" y="104" width="88" height="7" rx="3.5"/><rect x="52" y="148" width="88" height="7" rx="3.5"/></g><rect x="48" y="80" width="78" height="15" rx="4" fill="#c9f25c"/><rect x="48" y="122" width="62" height="15" rx="4" fill="#c9f25c"/><path class="flow" d="M130 87C160 87 156 66 182 66M114 130C160 130 150 126 182 126" fill="none" stroke="#c9f25c" stroke-width="2.5" stroke-linecap="round"/><g font-family="Geist,sans-serif"><rect x="184" y="42" width="118" height="50" rx="14" fill="#0e1020"/><text x="198" y="62" font-size="11.5" fill="#a6a9bd">Végösszeg</text><text x="198" y="80" font-size="15" font-weight="600" fill="#fff">184 200 Ft</text><rect x="184" y="102" width="118" height="50" rx="14" fill="#0e1020"/><text x="198" y="122" font-size="11.5" fill="#a6a9bd">Határidő</text><text x="198" y="140" font-size="15" font-weight="600" fill="#fff">január 15.</text></g></svg>`
+  };
   $('bento').innerHTML = svc.map(([c,i,t,d,tags]) =>
-    `<article class="card rv ${c}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="${col[c]}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ic[i]}</svg></div><h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+    `<article class="card rv ${c}"><div class="vis" aria-hidden="true">${vis[i]}</div><h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+  /* hero demos: one scene per service, in the order of the rotating word */
+  const CK = `<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.5 10.500l3 3 6-6.5"/></svg>`;
+  const RB = `<svg class="ro" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="33" r="22.5" fill="none" stroke="currentColor" stroke-width="9.5"/><g class="eyes"><path d="M19 35q4-6 8 0M33 35q4-6 8 0" fill="none" class="eys" stroke-width="4" stroke-linecap="round"/></g><rect x="0" y="27" width="5" height="12" rx="2.5" class="ey"/><rect x="55" y="27" width="5" height="12" rx="2.5" class="ey"/><g class="ant"><path d="M30 10V1" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="-2" r="5" class="ey"/></g></svg>`;
+  const scene = (a,b,c) => `<div class="sc"><div class="pc side">${a}</div><i class="ln"></i><div class="pc main">${b}</div><i class="ln"></i><div class="pc side">${c}</div></div>`;
+  $('scs').innerHTML = [
+    scene('<div class="k"><div class="srch">virágüzlet eger</div><small>mintavirag.hu</small><b class="lk">Minta Virág, Eger belváros</b><p>Csokrok, esküvői dekoráció, kiszállítás aznap.</p></div>',
+      '<div class="k win"><div class="tb"><i></i><i></i><i></i><span>mintavirag.hu</span></div><div class="page"><div><strong>Friss csokrok, még ma nálad</strong><p>Rendelj délig, és délután visszük.</p><span class="bt">Csokrot kérek</span></div><svg viewBox="0 0 150 170"><rect width="150" height="170" rx="16" fill="#e8ebff"/><path d="M75 156V92M75 128c-16 0-24-8-26-22M75 134c16 0 24-8 26-22" stroke="#0e1020" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#3b56f0"><circle cx="75" cy="38" r="17"/><circle cx="98" cy="55" r="17"/><circle cx="89" cy="82" r="17"/><circle cx="61" cy="82" r="17"/><circle cx="52" cy="55" r="17"/></g><circle cx="75" cy="62" r="14" fill="#c9f25c"/></svg></div></div>',
+      `<div class="k lime"><small>Most érkezett</small><b>Új ajánlatkérés</b><p>Esküvői dekoráció, május 22., 80 vendég</p></div>`),
+    scene('<div class="k prod"><svg viewBox="0 0 200 120"><rect width="200" height="120" rx="14" fill="#e8ebff"/><path d="M76 24h48l7 82H69z" fill="#3b56f0"/><rect x="83" y="54" width="34" height="26" rx="4" fill="#c9f25c"/></svg><b>Pörkölt kávé, 250 g</b><p>3 900 Ft</p></div>',
+      '<div class="k"><b class="h">Kosár</b><div class="r"><span>Pörkölt kávé, 250 g, 2 db</span><span>7 800 Ft</span></div><div class="r"><span>Kézi kávédaráló</span><span>18 900 Ft</span></div><div class="r"><b>Összesen</b><b>26 700 Ft</b></div><span class="bt wide">Fizetés bankkártyával</span></div>',
+      `<div class="k lime"><small>23.41</small><b>Fizetve, visszaigazolva</b><p>A készlet frissült, a csomag holnap indulhat.</p></div>`),
+    scene('<div class="k dark code"><span><u>const</u> bot = <em>totopoto</em>({</span><span>&nbsp; tudas: <q>GYIK, árak</q>,</span><span>&nbsp; nyelv: <q>magyar</q>,</span><span>&nbsp; nyitva: <q>0-24</q></span><span>});</span><span><u>await</u> bot.<em>indit</em>()</span></div>',
+      `<div class="k chat"><div class="who">${RB}<div><b>Asszisztens</b><small>Mindig elérhető</small></div></div><div class="m o">Szombaton is nyitva vannak?</div><div class="m">Igen, 9 és 13 óra között. Foglaljak Önnek időpontot?</div><div class="m o">Igen, köszönöm!</div></div>`,
+      `<div class="k lime"><small>Naptárba írva</small><b>Szombat, 10.30</b><p>Visszaigazolás elküldve e-mailben.</p></div>`),
+    scene('<div class="k"><small>Bejövő e-mail</small><b>Megrendelés, 40 db</b><p>„Kérjük, a számlát is küldjék el…”</p></div>',
+      `<div class="k dark"><b class="h">Automatizálás fut</b><div class="s">${CK}Megrendelés felismerve</div><div class="s">${CK}Számla kiállítva</div><div class="s">${CK}Rögzítve a táblázatban</div><div class="s">${CK}Válasz elküldve</div></div>`,
+      `<div class="k lime"><small>Kész</small><b>Emberi kéz nélkül</b><p>Neked csak akkor szól, ha döntés kell.</p></div>`),
+    scene('<div class="k"><small>PDF</small><b>szallitolevel_0412</b><svg class="doc" viewBox="0 0 200 84"><g fill="#e1e4ee"><rect width="170" height="8" rx="4"/><rect y="38" width="190" height="8" rx="4"/><rect y="76" width="140" height="8" rx="4"/></g><g fill="#c9f25c"><rect y="17" width="110" height="13" rx="4"/><rect y="55" width="84" height="13" rx="4"/></g></svg></div>',
+      '<div class="k"><b class="h">Kiolvasott adatok</b><div class="r"><span>Beszállító</span><b>Minta Kft.</b></div><div class="r"><span>Tételek száma</span><b>14</b></div><div class="r"><span>Végösszeg</span><b>184 200 Ft</b></div><div class="r"><span>Határidő</span><b>január 15.</b></div></div>',
+      `<div class="k lime"><small>Belső asszisztens</small><b>„Mi jár le a héten?”</b><p>Két számla, összesen 231 000 Ft.</p></div>`)
+  ].join('');
+
 
   const facts = [
     ['Háttér','Informatikus, fejlesztési és rendszerüzemeltetési tapasztalattal'],
@@ -741,12 +791,12 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
     + `<div class="tk"><small>Technológiák</small><ul class="tech">${tech.map(([n,c,d])=>`<li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${c}" d="${d}"/></svg>${n}</li>`).join('')}</ul></div>`;
 
   const steps = [
-    ['1. hét','Konzultáció és felmérés','Átbeszéljük a céljaidat, és feltérképezzük, hol hozhatja a legnagyobb megtérülést az új megoldás.'],
-    ['1–3 nap','Terv és fix ajánlat','Írásos javaslatot kapsz pontos árral, ütemtervvel és a várható eredményekkel.'],
-    ['1–4 hét','Fejlesztés','Hetente bemutatom az előrehaladást, így menet közben is alakíthatod a végeredményt.'],
-    ['Folyamatos','Átadás és támogatás','Betanítás, dokumentáció és igény szerinti karbantartás. Az átadás után is számíthatsz rám.']
+    ['1. hét','Konzultáció és felmérés','Átbeszéljük a céljaidat, és feltérképezzük, hol hozhatja a legnagyobb megtérülést az új megoldás.','Ingyenes, 30 perces beszélgetés'],
+    ['1–3 nap','Terv és fix ajánlat','Írásos javaslatot kapsz pontos árral, ütemtervvel és a várható eredményekkel.','Írásos ajánlat fix árral'],
+    ['1–4 hét','Fejlesztés','Hetente bemutatom az előrehaladást, így menet közben is alakíthatod a végeredményt.','Bemutató minden héten'],
+    ['Folyamatos','Átadás és támogatás','Betanítás, dokumentáció és igény szerinti karbantartás. Az átadás után is számíthatsz rám.','Betanítás és dokumentáció']
   ];
-  $('steps').innerHTML = steps.map(([s,t,d])=>`<li class="rv"><small>${s}</small><h3>${t}</h3><p>${d}</p></li>`).join('');
+  $('steps').innerHTML = steps.map(([s,t,d,k])=>`<li class="rv"><small>${s}</small><h3>${t}</h3><p>${d}</p><div class="get"><span>Amit kapsz</span>${k}</div></li>`).join('');
 
   const qs = [
     ['Mennyibe kerül egy weboldal vagy chatbot?','A költség a projekt összetettségétől függ. Az ingyenes konzultáció után fix, írásos árajánlatot kapsz, így előre pontosan látod a teljes összeget.'],
@@ -867,22 +917,30 @@ footer{background:#080a16;color:#a6a9bd;font-size:14px}
   ['top','szolgaltatasok','rolam','folyamat','gyik','ajanlat'].forEach(id => spy.observe($(id)));
 
   /* ---------- rotating headline word ---------- */
-  const words = [...$('rot').children];
-  let wi = 0;
-  if (!calm) setInterval(() => {
-    if (document.hidden) return;
-    const c = words[wi]; wi = (wi + 1) % words.length; const nx = words[wi];
+  const words = [...$('rot').children], scs = [...$('scs').children], tabs = [...$('tabs').children];
+  let wi = 0, rotT;
+  const go = n => {
+    if (n === wi) return;
+    const c = words[wi], nx = words[n];
+    words.forEach(w => w.classList.remove('out'));
     c.classList.remove('on'); c.classList.add('out');
-    nx.classList.remove('out'); nx.classList.add('on');
+    nx.classList.add('on');
     setTimeout(() => c.classList.remove('out'), 750);
-  }, 2600);
+    scs[wi].classList.remove('on'); scs[n].classList.add('on');
+    tabs[wi].setAttribute('aria-pressed', 'false'); tabs[n].setAttribute('aria-pressed', 'true');
+    wi = n;
+    const b = $('tabs'); b.scrollTo({left: tabs[n].offsetLeft - (b.clientWidth - tabs[n].offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth'});
+  };
+  scs[0].classList.add('on');
+  tabs.forEach((b, i) => b.addEventListener('click', () => { clearInterval(rotT); go(i); }));
+  if (!calm) rotT = setInterval(() => { if (!document.hidden) go((wi + 1) % words.length); }, 4500);
 
   /* ---------- pointer effects (desktop only) ---------- */
   if (fine && !calm) {
     const stage = $('stage'), st = $('st');
     stage.addEventListener('pointermove', e => {
       const r = stage.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
-      st.style.setProperty('--ry', ((x-.5)*10).toFixed(2)+'deg'); st.style.setProperty('--rx', ((.5-y)*10).toFixed(2)+'deg');
+      st.style.setProperty('--ry', ((x-.5)*3).toFixed(2)+'deg'); st.style.setProperty('--rx', ((.5-y)*3).toFixed(2)+'deg');
       st.style.setProperty('--mx', (x*100).toFixed(1)+'%'); st.style.setProperty('--my', (y*100).toFixed(1)+'%');
     });
     stage.addEventListener('pointerleave', () => { st.style.setProperty('--rx','0deg'); st.style.setProperty('--ry','0deg'); });
@@ -1455,6 +1513,8 @@ body.mm-open .cb-fab,body.mm-open .cb-tip{opacity:0;pointer-events:none}
   .ckd-foot .ckbtn{flex:none;padding:12px 18px}
   body.ck-up .cb-fab,body.ck-up .cb-tip{opacity:0;pointer-events:none}
 }
+/* one slim row on desktop, so the bar does not cover the headline and buttons */
+@media(min-width:1000px){.ckb{left:50%;width:min(1000px,calc(100vw - 220px));margin-left:calc(min(1000px,100vw - 220px) / -2);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 28px;align-items:center;padding:16px 20px}.ckb .ckb-h{margin:0;font-size:16px}.ckb-ic{display:none}.ckb p:not(.ckb-h){margin:0;font-size:13.5px;line-height:1.45}.ckb-a{grid-column:2;grid-row:1/3;flex-wrap:nowrap}}
 </style>
 
 <div class="ckb" id="ckb" role="region" aria-label="Cookie-hozzájárulás" aria-hidden="true">
